@@ -35,8 +35,8 @@ cask "acme-for-appliances" do
   binary "acme-for-appliances"
 
   postflight_steps do
-    if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/acme-for-appliances"]
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/acme-for-appliances"]
     end
   end
 

@@ -33,8 +33,8 @@ cask "saml-test-sp" do
   end
 
   postflight_steps do
-    if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/saml-test-sp"]
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/saml-test-sp"]
     end
   end
 
